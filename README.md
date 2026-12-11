@@ -3,8 +3,10 @@
 Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um **servidor** que guarda as mercadorias no **MySQL**. Só o servidor acessa o banco.
 
 ## 👥 Integrantes
+- Josué Calebe – @Calebebatera
 - TODO: Aluno A (cliente) – @usuario-github
-- TODO: Aluno B (servidor) – @usuario-github
+- Rafael Sodré (servidor) – @RafinhaTeclados
+- TODO: Aluno A (servidor) – @usuario-github
 
 ## 🧱 Estrutura
 ```
@@ -40,4 +42,4 @@ Veja `cliente/README.md`. Informe o IP mostrado pelo servidor, porta 5000 e cliq
 - Servidor desligado → o cliente mostra aviso sem fechar.
 
 ## 🤖 Uso de IA
-TODO: descrever como a IA foi usada no projeto.
+A estrutura inicial de pastas e diretórios, Readme e Protocolo (com instruções para o cliente) foi feito com ajuda do Claude (Anthropic).
