@@ -1,6 +1,4 @@
-"""Cliente de TESTE do servidor (sem tela). Serve para você testar sozinho,
-antes de o seu par terminar o cliente.
-
+"""
   python teste_cliente.py              -> roda um roteiro automático (localhost)
   python teste_cliente.py 192.168.0.10 -> roteiro contra outro computador
   python teste_cliente.py manual       -> você digita os JSONs na mão
