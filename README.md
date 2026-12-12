@@ -6,7 +6,7 @@ Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um *
 - Josué Calebe – @Calebebatera
 - TODO: Aluno A (cliente) – @usuario-github
 - Rafael Sodré (servidor) – @RafinhaTeclados
-- TODO: Aluno A (servidor) – @usuario-github
+- Kauã da Silva Lopes (servidor) – @Lopes180
 
 ## 🧱 Estrutura
 ```
