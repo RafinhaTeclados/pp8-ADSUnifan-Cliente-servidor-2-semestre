@@ -1,4 +1,3 @@
-
 import mysql.connector
 from mysql.connector import Error, IntegrityError
 import socket
@@ -7,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 import os
 from dotenv import load_dotenv
 
-
+load_dotenv()
 
 HOST = "0.0.0.0"
 PORTA = 5000
@@ -197,7 +196,7 @@ def tratar(pedido):
             return ok(lojistas)
 
         elif acao == "criar":
-            dados = validar(pedido.get("dados", {}))
+            dados = validar(pedido.get("dados") or {})
 
             executar(
                 "INSERT INTO mercadoria "
@@ -215,7 +214,8 @@ def tratar(pedido):
             return ok(para_dict(buscar(dados["referencia"])))
 
         elif acao == "atualizar":
-            dados = validar(pedido.get("dados", {}))
+            # quando digita "null", agora indica o erro correto ("Campo obrigatório ausente: referencia.")
+            dados = validar(pedido.get("dados") or {})
 
             existente = buscar(dados["referencia"])
 
