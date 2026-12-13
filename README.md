@@ -1,5 +1,7 @@
 # PP8 – CRUD Cliente-Servidor com Sockets (Mercadoria)
 
+**_Aviso, esse readme ainda será atualizado!_**
+
 Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um **servidor** que guarda as mercadorias no **MySQL**. Só o servidor acessa o banco.
 
 ## 👥 Integrantes
