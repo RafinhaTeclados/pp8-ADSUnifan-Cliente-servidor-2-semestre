@@ -65,3 +65,6 @@ INSERT INTO item_atendimento (id_atendimento, referencia, quantidade_utilizada) 
 (4, 'HDM-001', 2), (4, 'PEN-001', 1), (4, 'FON-001', 1),
 (6, 'WEB-001', 1),
 (7, 'FON-001', 1);                    -- o atendimento 5 (só informação) não tem itens
+
+-- Teste do banco
+-- SELECT * FROM cliente;
