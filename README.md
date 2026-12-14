@@ -5,9 +5,9 @@
 Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um **servidor** que guarda as mercadorias no **MySQL**. Só o servidor acessa o banco.
 
 ## 👥 Integrantes
-- Josué Calebe (cliente) – @Calebebatera
-- TODO: Aluno A (cliente) – @usuario-github
-- Rafael Sodré (servidor) – @RafinhaTeclados
+- Josué Calebe Alves Santos (cliente) – @Calebebatera
+- Felipe Fialho Cardoso (cliente) – @fialhocardosof08
+- Rafael Sodré Nunes Marques Dourado(servidor) – @RafinhaTeclados
 - Kauã da Silva Lopes (servidor) – @Lopes180
 
 ## 🧱 Estrutura
