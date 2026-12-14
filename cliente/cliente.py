@@ -23,6 +23,22 @@ def enviar_pedido(cliente, leitor, pedido):
     return None
 
 
+def mostrar_erro(resposta):
+    print('Ocorreu um erro!')
+    print('Mensagem do servidor:', resposta['mensagem'])
+
+
+def ler_mercadoria():
+    """Pergunta os campos da mercadoria e devolve um dicionário."""
+    return {
+        'referencia': input('Referência: ').strip(),
+        'nome': input('Nome: ').strip(),
+        'quantidade': input('Quantidade: ').strip(),
+        'preco': input('Preço (ex.: 25,90): ').strip(),
+        'login_lojista': input('Login do lojista (pedro, joao ou lucas): ').strip()
+    }
+
+
 cliente = None
 leitor = None
 
@@ -35,6 +51,9 @@ try:
 
     while True:
         print('\n1 - Listar')
+        print('2 - Cadastrar')
+        print('3 - Atualizar')
+        print('4 - Excluir')
         print('0 - Sair')
         opcao = input('Opção: ').strip()
 
@@ -52,8 +71,32 @@ try:
                           f"Qtd: {m['quantidade']} | R$ {m['preco']} | "
                           f"Lojista: {m['login_lojista']}")
             else:
-                print('Ocorreu um erro!')
-                print('Mensagem do servidor:', resposta['mensagem'])
+                mostrar_erro(resposta)
+
+        elif opcao in ('2', '3', '4'):
+            if opcao == '2':
+                pedido = {'acao': 'criar', 'dados': ler_mercadoria()}
+                sucesso = 'Mercadoria cadastrada!'
+            elif opcao == '3':
+                print('Informe a referência existente e os novos dados.')
+                pedido = {'acao': 'atualizar', 'dados': ler_mercadoria()}
+                sucesso = 'Mercadoria atualizada!'
+            else:
+                referencia = input('Referência: ').strip()
+                if input(f'Excluir {referencia}? (s/n): ').strip().lower() != 's':
+                    continue
+                pedido = {'acao': 'excluir', 'referencia': referencia}
+                sucesso = 'Mercadoria excluída!'
+
+            resposta = enviar_pedido(cliente, leitor, pedido)
+
+            if resposta is None:
+                break
+
+            if resposta['status'] == 'ok':
+                print(sucesso)
+            else:
+                mostrar_erro(resposta)
 
         elif opcao == '0':
             enviar_pedido(cliente, leitor, {'acao': 'sair'})
