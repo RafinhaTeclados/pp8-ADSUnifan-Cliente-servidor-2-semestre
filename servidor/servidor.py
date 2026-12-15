@@ -38,7 +38,7 @@ def consultar(sql, parametros=None):
     conexao = conectar_banco()
 
     if conexao is None:
-        raise Exception("Não foi possível conectar ao banco.")
+        raise Error("Não foi possível conectar ao banco (MySQL desligado ou senha errada).")
 
     try:
         cursor = conexao.cursor(dictionary=True)
@@ -56,7 +56,7 @@ def executar(sql, parametros=None):
     conexao = conectar_banco()
 
     if conexao is None:
-        raise Exception("Não foi possível conectar ao banco.")
+        raise Error("Não foi possível conectar ao banco (MySQL desligado ou senha errada).")
 
     try:
         cursor = conexao.cursor()
@@ -117,9 +117,9 @@ def validar(dados):
         raise ValueError("Nome deve ter entre 3 e 100 caracteres.")
 
     try:
-        quantidade = int(dados["quantidade"])
-        if isinstance(dados["quantidade"], bool):
+        if isinstance(dados["quantidade"], (bool, float)):
             raise ValueError()
+        quantidade = int(dados["quantidade"])
     except (ValueError, TypeError):
         raise ValueError("Quantidade deve ser um número inteiro.")
 
@@ -292,9 +292,9 @@ def atender(conexao, endereco):
 
     try:
         for linha in arquivo:
+            print(f"Requisição recebida: {linha.strip()}")   # imprime TODA requisição, até a inválida
             try:
                 pedido = json.loads(linha)
-                print(f"Pedido recebido: {pedido}")
 
                 if not isinstance(pedido, dict):
                     enviar(conexao, erro("A mensagem deve ser um objeto JSON."))
