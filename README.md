@@ -3,10 +3,10 @@
 Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um **servidor** que guarda as mercadorias no **MySQL**. Só o servidor acessa o banco.
 
 ## 👥 Integrantes
-- Josué Calebe Alves Santos (cliente) – @Calebebatera
 - Felipe Fialho Cardoso (cliente) – @fialhocardosof08
-- Rafael Sodré Nunes Marques Dourado(servidor) – @RafinhaTeclados
+- Josué Calebe Alves Santos (cliente) – @Calebebatera
 - Kauã da Silva Lopes (servidor) – @Lopes180
+- Rafael Sodré Nunes Marques Dourado (servidor) – @RafinhaTeclados
 
 ## 🧱 Estrutura
 ```
@@ -17,8 +17,7 @@ servidor/
   .env.example         # modelo das configurações do banco
   database/            # banco.sql e seed.sql
 cliente/
-  interface.py         # tela CustomTkinter
-  cliente.py           # versão simples de terminal
+  cliente.py           # tela CustomTkinter (IP, porta, CRUD)
 PROTOCOLO.md           # contrato das mensagens
 ```
 
@@ -31,7 +30,7 @@ PROTOCOLO.md           # contrato das mensagens
 Teste rápido sem tela: `python teste_cliente.py` (ou `python teste_cliente.py manual`).
 
 ## ▶️ Como rodar o cliente
-`pip install customtkinter` e, na pasta `cliente/`, `python interface.py`. Informe o IP do servidor (`ipconfig`), a porta 5000 e clique em **Conectar**.
+`pip install customtkinter` e, na pasta `cliente/`, `python cliente.py`. Informe o IP do servidor (`ipconfig`), a porta 5000 e clique em **Conectar**.
 
 ## 🌐 Testando em dois computadores
 - Os dois na **mesma rede** (Wi-Fi/cabo). Redes de faculdade podem bloquear; se precisar, use o celular como roteador.
@@ -46,4 +45,7 @@ Teste rápido sem tela: `python teste_cliente.py` (ou `python teste_cliente.py m
 - Servidor desligado → o cliente mostra aviso sem fechar.
 
 ## 🤖 Uso de IA
-A estrutura inicial de pastas e diretórios, Readme e Protocolo (com instruções para o cliente) foi feito com ajuda do Claude (Anthropic).
+A estrutura inicial de pastas, a documentação (`README.md` e `PROTOCOLO.md`) e a revisão final do código contaram com o apoio do Claude (Anthropic) e do Google Gemini. Todo o conteúdo foi revisado, adaptado e testado pelos integrantes do grupo.
+
+## 📌 Observação
+- Os scripts `banco.sql` (criação do banco e das tabelas) e `seed.sql` (carga inicial de dados) foram reaproveitados e adaptados do projeto profissional anterior da equipe.
