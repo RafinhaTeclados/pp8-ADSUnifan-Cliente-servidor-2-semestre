@@ -1,7 +1,5 @@
 # PP8 – CRUD Cliente-Servidor com Sockets (Mercadoria)
 
-**_Aviso, esse readme ainda será atualizado!_**
-
 Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um **servidor** que guarda as mercadorias no **MySQL**. Só o servidor acessa o banco.
 
 ## 👥 Integrantes
@@ -15,21 +13,25 @@ Sistema em que um **cliente** (CustomTkinter) conversa por **TCP/JSON** com um *
 servidor/
   servidor.py          # tudo do servidor: socket, validação e MySQL
   teste_cliente.py     # cliente de teste (sem tela)
+  requirements.txt     # mysql-connector-python e python-dotenv
+  .env.example         # modelo das configurações do banco
   database/            # banco.sql e seed.sql
-cliente/               # tela CustomTkinter (aluno A)
+cliente/
+  interface.py         # tela CustomTkinter
+  cliente.py           # versão simples de terminal
 PROTOCOLO.md           # contrato das mensagens
 ```
 
 ## ▶️ Como rodar o servidor
 1. MySQL 8.0.16+ instalado. No Workbench, execute `servidor/database/banco.sql` e depois `servidor/database/seed.sql`.
-2. `pip install mysql-connector-python`
-3. Abra `servidor/servidor.py` e troque `SUA_SENHA` pela senha do seu MySQL (**não faça commit com a senha real**).
-4. Na pasta `servidor/`: `python servidor.py` — o terminal mostra o **IP** e a porta (5000).
+2. Na pasta `servidor/`: `pip install -r requirements.txt`
+3. Copie `.env.example` para `.env` e coloque a senha do seu MySQL (o `.env` não vai para o GitHub).
+4. `python servidor.py` — o terminal mostra que o servidor está na porta 5000 e imprime cada requisição recebida.
 
 Teste rápido sem tela: `python teste_cliente.py` (ou `python teste_cliente.py manual`).
 
 ## ▶️ Como rodar o cliente
-Veja `cliente/README.md`. Informe o IP mostrado pelo servidor, porta 5000 e clique em **Conectar**.
+`pip install customtkinter` e, na pasta `cliente/`, `python interface.py`. Informe o IP do servidor (`ipconfig`), a porta 5000 e clique em **Conectar**.
 
 ## 🌐 Testando em dois computadores
 - Os dois na **mesma rede** (Wi-Fi/cabo). Redes de faculdade podem bloquear; se precisar, use o celular como roteador.
@@ -39,7 +41,7 @@ Veja `cliente/README.md`. Informe o IP mostrado pelo servidor, porta 5000 e cliq
 ## 🛡️ Tratamento de erros
 - Dados inválidos → resposta `erro` com a mensagem (o servidor continua).
 - JSON inválido, ação desconhecida ou campo faltando → resposta `erro`.
-- MySQL fora do ar → resposta `erro` e traceback no terminal do servidor.
+- MySQL fora do ar → resposta `erro` e mensagem no terminal do servidor.
 - Cliente que some → o servidor volta a esperar nova conexão.
 - Servidor desligado → o cliente mostra aviso sem fechar.
 
