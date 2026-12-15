@@ -18,19 +18,20 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- Senhas de exemplo guardadas como hash (SHA2 de 256 bits)
 INSERT INTO lojista (login, cpf, prenome, sobrenome, senha, funcao) VALUES
-('pedro', '98765432100', 'Pedro', 'Alves',  SHA2('teste123', 256), 'Gerente'),
-('joao',  '98765432101', 'João',  'Santos', SHA2('teste456', 256), 'Atendente'),
-('lucas', '98765432102', 'Lucas', 'Lima',   SHA2('teste789', 256), 'Atendente');
+('josue', '98765432100', 'Josué', 'Calebe',  SHA2('teste123', 256), 'Gerente'),
+('felipe',  '98765432101', 'Felipe',  'Fialho', SHA2('teste456', 256), 'Atendente'),
+('kaua', '98765432102', 'Kauã', 'da Silva',   SHA2('teste789', 256), 'Atendente'),
+('rafael', '98765432103', 'Rafael', 'Sodré',   SHA2('teste789', 256), 'Atendente');
 
 INSERT INTO mercadoria (referencia, nome, quantidade, preco, login_lojista) VALUES
-('MOU-001', 'Mouse',           10,  80.00, 'pedro'),
-('TEC-001', 'Teclado',          5, 120.00, 'pedro'),
-('WEB-001', 'Webcam',           4, 200.00, 'pedro'),
-('MON-001', 'Monitor',          3, 900.00, 'joao'),
-('CAB-001', 'Cabo USB',        20,  25.00, 'joao'),
-('PEN-001', 'Pen drive 32GB',  30,  40.00, 'joao'),
-('HDM-001', 'Cabo HDMI',       15,  35.00, 'lucas'),
-('FON-001', 'Fone de ouvido',   8, 150.00, 'lucas');
+('MOU-001', 'Mouse',           10,  80.00, 'josue'),
+('TEC-001', 'Teclado',          5, 120.00, 'josue'),
+('WEB-001', 'Webcam',           4, 200.00, 'rafael'),
+('MON-001', 'Monitor',          3, 900.00, 'felipe'),
+('CAB-001', 'Cabo USB',        20,  25.00, 'felipe'),
+('PEN-001', 'Pen drive 32GB',  30,  40.00, 'rafael'),
+('HDM-001', 'Cabo HDMI',       15,  35.00, 'kaua'),
+('FON-001', 'Fone de ouvido',   8, 150.00, 'kaua');
 
 INSERT INTO cliente (cpf, prenome, sobrenome) VALUES
 ('12345678901', 'Ana',    'Souza'),
@@ -50,13 +51,13 @@ INSERT INTO telefone_cliente (id_cliente, telefone) VALUES
 
 -- Atendimentos 1 a 4 já concluídos; 5, 6 e 7 ainda estão na fila (servico_prestado NULL)
 INSERT INTO atendimento (ordem_fila, servico_solicitado, servico_prestado, id_cliente, login_lojista) VALUES
-(1, 'Compra de acessórios',     'Compra concluída', 1, 'joao'),
-(2, 'Troca de produto',         'Troca realizada',  2, 'joao'),
-(3, 'Compra de monitor',        'Compra concluída', 3, 'pedro'),
-(4, 'Compra de periféricos',    'Compra concluída', 1, 'lucas'),
-(5, 'Informação sobre produto', NULL,               4, 'joao'),
-(6, 'Ajuda com compra',         NULL,               5, 'lucas'),
-(7, 'Compra de fone',           NULL,               2, 'pedro');
+(1, 'Compra de acessórios',     'Compra concluída', 1, 'felipe'),
+(2, 'Troca de produto',         'Troca realizada',  2, 'rafael'),
+(3, 'Compra de monitor',        'Compra concluída', 3, 'josue'),
+(4, 'Compra de periféricos',    'Compra concluída', 1, 'kaua'),
+(5, 'Informação sobre produto', NULL,               4, 'felipe'),
+(6, 'Ajuda com compra',         NULL,               5, 'kaua'),
+(7, 'Compra de fone',           NULL,               2, 'josue');
 
 INSERT INTO item_atendimento (id_atendimento, referencia, quantidade_utilizada) VALUES
 (1, 'MOU-001', 1), (1, 'CAB-001', 2),
