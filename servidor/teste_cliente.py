@@ -23,7 +23,7 @@ def roteiro(host):
     conn = socket.create_connection((host, PORTA), timeout=5)
     leitor = conn.makefile("r", encoding="utf-8")
     item = {"referencia": REF, "nome": "Item de teste", "quantidade": 3,
-            "preco": "12,50", "login_lojista": "pedro"}
+            "preco": "12,50", "login_lojista": "josue"}
     print("1) Listar");                    conversar(leitor, conn, {"acao": "listar"})
     print("2) Lojistas");                  conversar(leitor, conn, {"acao": "lojistas"})
     print("3) Criar (ok)");                conversar(leitor, conn, {"acao": "criar", "dados": item})

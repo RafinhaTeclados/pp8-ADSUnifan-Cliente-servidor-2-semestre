@@ -16,7 +16,7 @@ Contrato entre o **servidor** (aluno B) e o **cliente** (aluno A).
 | `nome` | texto | 3 a 100 caracteres |
 | `quantidade` | inteiro | ≥ 0 |
 | `preco` | número ou texto | ≥ 0, até 2 casas. Aceita `80.5`, `"80.50"` ou `"80,50"` |
-| `login_lojista` | texto | lojista que existe no banco (`pedro`, `joao`, `lucas`) |
+| `login_lojista` | texto | lojista que existe no banco (`josue`, `felipe`, `kaua`, `rafael`) |
 
 > ⚠️ Nas **respostas**, `preco` vem sempre como **texto** com 2 casas (`"80.50"`), porque JSON não tem decimal exato.
 
@@ -28,19 +28,19 @@ Contrato entre o **servidor** (aluno B) e o **cliente** (aluno A).
 ```
 ```json
 {"status": "ok", "dados": [
-  {"referencia": "001", "nome": "Mouse", "quantidade": 10, "preco": "80.50", "login_lojista": "pedro"}
+  {"referencia": "001", "nome": "Mouse", "quantidade": 10, "preco": "80.50", "login_lojista": "josue"}
 ]}
 ```
 
 ### criar
 ```json
-{"acao": "criar", "dados": {"referencia": "001", "nome": "Mouse", "quantidade": 10, "preco": "80,50", "login_lojista": "pedro"}}
+{"acao": "criar", "dados": {"referencia": "001", "nome": "Mouse", "quantidade": 10, "preco": "80,50", "login_lojista": "josue"}}
 ```
 Ok → `dados` é a mercadoria criada (mesmo formato do listar). Erros possíveis: campos faltando, dado inválido, referência já existe.
 
 ### atualizar
 ```json
-{"acao": "atualizar", "dados": {"referencia": "001", "nome": "Mouse Gamer", "quantidade": 8, "preco": "99.90", "login_lojista": "pedro"}}
+{"acao": "atualizar", "dados": {"referencia": "001", "nome": "Mouse Gamer", "quantidade": 8, "preco": "99.90", "login_lojista": "josue"}}
 ```
 Ok → `dados` é a mercadoria atualizada. A `referencia` identifica qual atualizar e **não muda**. Erro se não existir.
 
@@ -55,7 +55,7 @@ Ok → `{"status":"ok","dados":{"referencia":"001"}}`. Erro se não existir ou s
 {"acao": "lojistas"}
 ```
 ```json
-{"status": "ok", "dados": [{"login": "pedro", "nome": "Pedro Silva"}]}
+{"status": "ok", "dados": [{"login": "josue", "nome": "Josué Calebe"}]}
 ```
 
 ### sair
